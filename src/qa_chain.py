@@ -1,6 +1,6 @@
 """
 qa_chain.py
-Builds a ConversationalRetrievalChain powered by Groq (llama-3.1-8b-instant)
+Builds a ConversationalRetrievalChain powered by Groq (openai/gpt-oss-20b)
 with LangChain ConversationBufferMemory for multi-turn context.
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from langchain_groq import ChatGroq
 from src.vector_store import VectorStore
 
 
-_DEFAULT_MODEL = "llama-3.1-8b-instant"   # fast & free on Groq
+_DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")   # active free-tier model on Groq
 
 
 class QAChain:
@@ -25,10 +25,10 @@ class QAChain:
             output_key="answer",
         )
         llm = ChatGroq(
-    model_name=model,
-    temperature=0.2,
-    max_tokens=1024,
-)
+            model_name=model,
+            temperature=0.2,
+            max_tokens=1500,
+        )
         retriever = vector_store.as_retriever(k=top_k)
 
         self._chain = ConversationalRetrievalChain.from_llm(

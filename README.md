@@ -36,7 +36,7 @@ Upload a document, ask questions about it in plain English, and get answers grou
 
 | Layer | Tool | Why |
 |---|---|---|
-| LLM | [Groq](https://console.groq.com) — `llama-3.1-8b-instant` | Free tier, very low latency |
+| LLM | [Groq](https://console.groq.com) — `openai/gpt-oss-20b` | Free tier, very low latency |
 | Embeddings | HuggingFace `sentence-transformers/all-MiniLM-L6-v2` | Runs locally on CPU, no API cost |
 | Vector store | FAISS | In-process, no server to provision |
 | Orchestration | LangChain (`ConversationalRetrievalChain`) | Handles memory + retrieval-augmented prompting |
